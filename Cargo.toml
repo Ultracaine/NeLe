@@ -1,0 +1,18 @@
+[package]
+name = "nele"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "A small, friendly non-linear video editor for Linux"
+repository = "https://github.com/Ultracaine/NeLe"
+
+[dependencies]
+anyhow = "1.0"
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wgpu = "31.0.1"
+
+[dev-dependencies]
+tempfile = "3.0"

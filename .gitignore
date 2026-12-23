@@ -1,0 +1,5 @@
+/target/
+/NeLe-export.mp4
+/nele-preview.png
+*.tmp
+.DS_Store
