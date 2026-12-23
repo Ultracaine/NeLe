@@ -6,4 +6,7 @@
 pub mod ffmpeg;
 pub mod timeline;
 
-pub use timeline::{Clip, ClipId, Project, Track, TrackId, TrackKind};
+pub use timeline::{
+    Clip, ClipId, Frame, FrameRate, Microseconds, Project, Track, TrackId, TrackKind,
+    format_timecode, frame_to_microseconds, frame_to_time, time_to_frame,
+};
