@@ -361,10 +361,20 @@ fn build_plan(
     })
 }
 
-/// Render the project with FFmpeg. The caller chooses the output container;
-/// MP4/H.264/AAC is the default for the desktop application.
+/// Render the project with FFmpeg at the desktop default resolution.
 pub fn export_project(project: &Project, output: &Path) -> Result<()> {
-    let plan = plan_export(project, 1280, 720)?;
+    export_project_with_resolution(project, output, 1280, 720)
+}
+
+/// Render the project with FFmpeg at a caller-selected resolution.
+/// MP4/H.264/AAC is the default output format.
+pub fn export_project_with_resolution(
+    project: &Project,
+    output: &Path,
+    width: u32,
+    height: u32,
+) -> Result<()> {
+    let plan = plan_export(project, width, height)?;
     if let Some(parent) = output.parent() {
         fs::create_dir_all(parent)
             .with_context(|| format!("could not create {}", parent.display()))?;
